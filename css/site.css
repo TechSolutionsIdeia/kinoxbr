@@ -56,6 +56,9 @@
   --sh-2:0 10px 30px -12px rgba(0,0,0,.7);
   --sh-glow:0 20px 60px -20px rgba(227,27,35,.45);
 
+  /* altura do header fixo (logo 54px + 14px padding × 2) */
+  --header-h:82px;
+
   --container:1160px;
   --measure:64ch;
 }
@@ -158,8 +161,10 @@ section{position:relative}
   background:
     linear-gradient(180deg,rgba(10,10,10,.55) 0%,transparent 22%,transparent 55%,rgba(10,10,10,.96) 92%),
     radial-gradient(50% 40% at 82% 96%,rgba(227,27,35,.28),transparent 70%)}
+/* padding-top = altura do header + folga → o conteúdo nunca sobe por baixo da nav,
+   mesmo em telas baixas onde o hero estoura os 100vh */
 .hero__inner{position:relative;z-index:2;max-width:var(--container);margin:0 auto;width:100%;
-  padding:0 clamp(20px,5vw,48px) clamp(32px,5vw,44px)}
+  padding:calc(var(--header-h) + var(--s6)) clamp(20px,5vw,48px) clamp(32px,5vw,44px)}
 .hero__title{font-family:var(--font-disp);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;
   font-size:clamp(2.8rem,5.4vw,5rem);line-height:.96;margin:20px 0 22px;max-width:15ch;
   text-shadow:0 2px 30px rgba(0,0,0,.45)}
@@ -193,6 +198,10 @@ section{position:relative}
   .provas .titulo{max-width:none}
   .thumbs{width:100%}
   .thumb span{display:none}
+}
+@media(max-width:560px){
+  /* header encolhe junto com o logo de 46px */
+  :root{--header-h:74px}
 }
 
 /* ---------- PAGE HERO (internas, compacto) ---------- */
@@ -363,12 +372,13 @@ section{position:relative}
 
 /* ---------- FOOTER ---------- */
 .site-footer{background:#080808;border-top:1px solid var(--border);padding:var(--s8) 0 var(--s6);font-size:.9rem}
-.fgrid{display:grid;gap:var(--s6)}
+/* mobile: empilhado · ≥680px: 2 colunas · ≥900px: 3 colunas (ver breakpoints) */
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);align-items:start}
 .site-footer .flogo{height:76px;margin-bottom:var(--s4)}
 .site-footer .col p{color:var(--muted);max-width:38ch}
 .site-footer .col h4{font-family:var(--font-disp);font-weight:700;text-transform:uppercase;font-size:.76rem;
   letter-spacing:.14em;color:var(--inox);margin-bottom:var(--s4)}
-.site-footer .col a{color:var(--muted);text-decoration:none;display:block;margin-bottom:8px;transition:color .16s}
+.site-footer .col a{color:var(--muted);text-decoration:none;display:block;margin-bottom:8px;transition:color .16s;width:fit-content}
 .site-footer .col a:hover{color:var(--brasa)}
 .credit{border-top:1px solid var(--border);margin-top:var(--s7);padding-top:var(--s5);
   text-align:center;color:var(--faint);font-size:.8rem}
@@ -397,6 +407,9 @@ section{position:relative}
   .gal{grid-template-columns:repeat(2,1fr)}
   .contact__grid{grid-template-columns:1.1fr .9fr}
   .pgrid{grid-template-columns:repeat(2,1fr)}
+  /* footer tablet: descrição em cima (linha inteira), links lado a lado */
+  .fgrid{grid-template-columns:1fr 1fr;gap:var(--s7)}
+  .fgrid .col:first-child{grid-column:1/-1}
 }
 @media(min-width:1100px){
   .pgrid{grid-template-columns:repeat(3,1fr)}
@@ -415,6 +428,9 @@ section{position:relative}
     background:linear-gradient(90deg,transparent,var(--border-strong) 15%,var(--border-strong) 85%,transparent)}
   .gal{grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
   .float{width:62px;height:62px;right:26px;bottom:26px}
+  /* footer desktop: 3 colunas — marca mais larga + navegação + contato */
+  .fgrid{grid-template-columns:1.4fr 1fr 1fr;gap:var(--s8)}
+  .fgrid .col:first-child{grid-column:auto}
 }
 /* respeita redução de movimento */
 @media(prefers-reduced-motion:reduce){
